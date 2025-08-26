@@ -1,6 +1,7 @@
 package br.com.todolist.ToDoList.users;
 
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -8,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/users")
 public class userController {
     @PostMapping("/")
-    public String create(userModal userModal){
-        return "foi";
+    public void create(@RequestBody userModal userModal){
+        System.out.println(userModal.username);
     }
 }
